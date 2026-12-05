@@ -9,14 +9,11 @@ A small Flask prototype exploring a chat-based workflow for resume-related tasks
 - Flask application with a home page.
 - `POST /chat` endpoint that sends a user message to the configured Gemini model and returns the response as JSON.
 - PDF text extraction helper built with PyPDF2.
-- HTML interface in `templates/index.html`.
+- Environment-based Gemini API configuration. The key is read from a local `.env` file and is not stored in source code.
 
 ## Technology
 
-- Python
-- Flask
-- PyPDF2
-- Google Gen AI SDK
+Python · Flask · PyPDF2 · Google Gen AI SDK · python-dotenv
 
 ## Run locally
 
@@ -43,15 +40,34 @@ A small Flask prototype exploring a chat-based workflow for resume-related tasks
    source .venv/bin/activate
    ```
 
-3. Install the project dependencies:
-
-   The repository currently needs a dependency manifest. Install Flask, PyPDF2, and the Google Gen AI SDK in the environment before running the application:
+3. Install dependencies:
 
    ```bash
-   pip install Flask PyPDF2 google-genai
+   python -m pip install --upgrade pip
+   pip install -r requirements.txt
    ```
 
-4. Configure a Google Gemini API key. The current source initializes the client with an empty key literal; set up environment-based configuration before using the Gemini endpoint. Do not commit API keys to source control.
+4. Create your local environment file:
+
+   **Windows (PowerShell):**
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+   **macOS / Linux:**
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   Add your Google AI Studio key to `.env`:
+
+   ```dotenv
+   GEMINI_API_KEY=your_google_ai_studio_api_key
+   ```
+
+   Never commit `.env` or publish the API key.
 
 5. Start the application:
 
@@ -59,7 +75,7 @@ A small Flask prototype exploring a chat-based workflow for resume-related tasks
    python main.py
    ```
 
-   The application starts on [http://127.0.0.1:8080](http://127.0.0.1:8080).
+   Open [http://127.0.0.1:8080](http://127.0.0.1:8080).
 
 ## API
 
@@ -73,7 +89,7 @@ Request body:
 }
 ```
 
-Response shape:
+Successful response:
 
 ```json
 {
@@ -81,12 +97,14 @@ Response shape:
 }
 ```
 
+The endpoint returns a clear error if the API key is missing or the request cannot be completed.
+
 ## Planned improvements
 
-- Add environment-based API key loading and a safe configuration example.
 - Build a complete PDF upload and resume parsing flow.
 - Add job-description matching and explainable candidate scoring.
-- Add validation, error handling, tests, and persistent candidate records.
+- Add validation, automated tests, and persistent candidate records.
+- Add recruiter-facing candidate and application management.
 
 ## License
 
