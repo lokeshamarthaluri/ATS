@@ -1,0 +1,22 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Local uploads / generated files
+uploads/
+instance/
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
